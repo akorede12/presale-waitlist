@@ -56,10 +56,10 @@ export default function WaitlistForm() {
 
     const validateForm = () => {
         if (!formData.firstName.trim()) {
-            return 'First name is required';
+            return 'Please provide your first name';
         }
         if (!formData.email.trim()) {
-            return 'Email is required';
+            return 'Email address is required';
         }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
             return 'Please enter a valid email address';
@@ -123,23 +123,23 @@ export default function WaitlistForm() {
             {/* Success/Error Messages */}
             {submitStatus === 'success' && (
                 <div className="mb-4 p-3 bg-[#DEE2F7]/12 border border-[#DEE2F7]/12 rounded-lg text-[#DEE2F7] text-sm">
-                    🎉 Thank you for joining the waitlist! We&apos;ll be in touch soon.
+                    ✅ Successfully registered! We'll contact you when we launch.
                 </div>
             )}
 
             {submitStatus === 'error' && (
                 <div className="mb-4 p-3 bg-[#DEE2F7]/12 border border-[#DEE2F7]/12 rounded-lg text-[#DEE2F7] text-sm">
-                    ❌ Something went wrong. Please try again.
+                    ⚠️ Registration failed. Please check your information and try again.
                 </div>
             )}
 
             <form onSubmit={handleSubmit} className='p-5 relative'>
-                <h1 className='py-2 mb-3 font-bold text-3xl'>Join the waitlist</h1>
+                <h1 className='py-2 mb-3 font-bold text-3xl'>Get Early Access</h1>
                 <div className='md:flex md:justify-between'>
                     <div className='md:w-[49.25%] sm:w-full text-[#DEE2F7] md:justify-start'>
-                        <label className='text-[#DEE2F7]'>First name</label>
+                        <label className='text-[#DEE2F7]'>Your Name</label>
                         <br />
-                        <input type="text" id="fname" name="firstName" placeholder='e.g Tubosun'
+                        <input type="text" id="fname" name="firstName" placeholder='Enter your first name'
                             value={formData.firstName}
                             onChange={handleInputChange}
                             className='mt-2 border-3 border-[#DEE2F7]/12 rounded-lg p-2  bg-[#DEE2F7]/12 w-full focus:outline-none focus:border-[#DEE2F7]'
@@ -147,12 +147,12 @@ export default function WaitlistForm() {
                         /><br />
                     </div>
                     <div className='md:w-[49.25%] sm:w-full md:justify-end'>
-                        <label className='text-[#DEE2F7]'>Email Address</label><br />
+                        <label className='text-[#DEE2F7]'>Contact Email</label><br />
                         <input
                             type="text"
                             id="email"
                             name="email"
-                            placeholder='tubosundoe@gmail.com'
+                            placeholder='your.email@domain.com'
                             value={formData.email}
                             onChange={handleInputChange}
                             className='mt-2 border-3 border-[#DEE2F7]/12 rounded-lg p-2 bg-[#DEE2F7]/12  w-full focus:outline-none focus:border-[#DEE2F7]'
@@ -160,8 +160,8 @@ export default function WaitlistForm() {
                         />
                     </div>
                 </div>
-                <h1 className='text-[#DEE2F7] text-sm font-bold py-4'> What are you interested in
-                    <span className="pl-2 text-[#def4f7] font-thin">[Optional]</span>
+                <h1 className='text-[#DEE2F7] text-sm font-bold py-4'> Areas of Interest
+                    <span className="pl-2 text-[#def4f7] font-thin">(Select if applicable)</span>
                 </h1>
 
                 <div className={`w-full text-[#DEE2F7] rounded-lg border-2 transition-colors ${formData.tokenizing
@@ -178,13 +178,13 @@ export default function WaitlistForm() {
                                 <path d="M16.67 5.63L7.5 14.8L3.33 10.63L4.74 9.22L7.5 11.98L15.26 4.22L16.67 5.63Z" fill="black" />
                             </svg>
                         )}
-                        Tokenizing Assets
+                        Asset Digitization
                     </button>
 
                     {formData.tokenizing && (
                         <div className='px-4 pb-4 w-full'>
                             <div className='border-t border-[#DEE2F7]/30 pt-4'>
-                                <p className='text-sm pb-3'> What might you want to tokenize</p>
+                                <p className='text-sm pb-3'> Select asset types you're considering</p>
                                 <div className='flex flex-wrap gap-2'>
                                     {interestOptions.map((option) => (
                                         <button
@@ -229,7 +229,7 @@ export default function WaitlistForm() {
                                     <path d="M16.67 5.63L7.5 14.8L3.33 10.63L4.74 9.22L7.5 11.98L15.26 4.22L16.67 5.63Z" fill="black" />
                                 </svg>
                             )}
-                            Learning about the technology
+                            Exploring Digital Assets
                         </button>
                         <button
                             type="button"
@@ -246,7 +246,7 @@ export default function WaitlistForm() {
                                     <path d="M16.67 5.63L7.5 14.8L3.33 10.63L4.74 9.22L7.5 11.98L15.26 4.22L16.67 5.63Z" fill="black" />
                                 </svg>
                             )}
-                            Presales and Freebies
+                            Early Investment Opportunities
                         </button>
                     </div>
                 </div>
@@ -258,7 +258,7 @@ export default function WaitlistForm() {
                     className='bg-white text-black font-bold rounded-3xl p-2 w-full'
                     disabled={isSubmitting}
                 >
-                    {isSubmitting ? 'SUBMITTING...' : 'SUBMIT FORM'}
+                    {isSubmitting ? 'PROCESSING...' : 'SECURE MY SPOT'}
                 </button>
             </form>
         </div>
